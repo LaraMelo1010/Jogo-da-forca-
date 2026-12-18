@@ -42,10 +42,18 @@ function Chute(letraClicada) {
         document.getElementById("vidas-texto").innerText = "Vidas: " + Vidas;
     }
     AtualizarTela();
+    ChecarFim();
 }
 
 function NovoJogo() {
-    const index = Math.floor(Math.random() * ListaP.length);
+    Vidas = 6
+    document.getElementById("vidas-texto").innerText = "Vidas: " + Vidas;
+    document.getElementById("mensagem-final").innerText = " ";
+    document.getElementById("dica").innerText = " ";
+    document.getElementById("dica").style.display = 'none';
+    document.getElementById("botao-dica").style.display = 'inline-block';
+    document.getElementById("teclado").innerHTML = " ";
+   const index = Math.floor(Math.random() * ListaP.length);
     PalavraA = ListaP[index].palavra;
     DicaA = ListaP[index].dica;
     console.log("A palavra escolhida foi:" + PalavraA);
@@ -53,5 +61,36 @@ function NovoJogo() {
     LetrasC = [];
     AtualizarTela();
 }
+
+function ChecarFim() {
+    const display = document.getElementById("palavra-secreta").innerText;
+    const sms = document.getElementById("mensagem-final");
+
+    if (Vidas == 0) {
+        sms.innerText = "Game Over. A palavra era:" + PalavraA;
+        TravarTeclado();
+    }
+    else if (display.includes("_") == false) {
+        sms.innerText = "Parabéns, a palavra está correta";
+        TravarTeclado();
+    }
+}
+
+function TravarTeclado() {
+    const botoes = document.querySelectorAll(".bnt-teclado");
+    botoes.forEach(botao => {
+        botao.disabled = true;
+    })
+}
+
+function MostrarDica() {
+    const dica = document.getElementById('dica');
+    const btnDica = document.getElementById("botao-dica");
+    dica.innerText = "dica: " + DicaA;
+    dica.style.display = 'block';
+    btnDica.style.display = 'none';
+}
+document.getElementById("botao-dica").onclick = MostrarDica;
+document.getElementById("btn-reiniciar").onclick = NovoJogo;
 
 NovoJogo();
